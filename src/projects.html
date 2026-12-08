@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+{{> head title="Projects | Bamenda Technological Research Center" description="Explore BTRC's research projects - Filter by AI, Cybersecurity, IoT, Data Science, and more."}}
+<body>
+{{> header}}
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Projects</h1>
+            <p>Explore our groundbreaking research projects making a real-world impact</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span class="current">Projects</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="projects-filter">
+        <div class="container">
+            <div class="filter-buttons" id="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="ai">Artificial Intelligence</button>
+                <button class="filter-btn" data-filter="cybersecurity">Cybersecurity</button>
+                <button class="filter-btn" data-filter="iot">IoT</button>
+                <button class="filter-btn" data-filter="software">Software Engineering</button>
+                <button class="filter-btn" data-filter="data">Data Science</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Gallery -->
+    <section class="projects-gallery section">
+        <div class="container">
+            <div class="projects-grid" id="projects-grid">
+                <!-- Projects rendered dynamically from admin data -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Research Statistics</h2>
+                <p>Our impact in numbers</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card reveal">
+                    <div class="dashboard-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3 data-target="24">0</h3>
+                    <p>Active Projects</p>
+                </div>
+                
+                <div class="dashboard-card reveal">
+                    <div class="dashboard-icon">
+                        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <h3 data-target="156">0</h3>
+                    <p>Completed Projects</p>
+                </div>
+                
+                <div class="dashboard-card reveal">
+                    <div class="dashboard-icon">
+                        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    </div>
+                    <h3 data-target="842">0</h3>
+                    <p>Students Involved</p>
+                </div>
+                
+                <div class="dashboard-card reveal">
+                    <div class="dashboard-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg>
+                    </div>
+                    <h3 data-target="8">0</h3>
+                    <p>Tech Areas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section class="progress-section section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Research Progress</h2>
+                <p>Current status of our major research initiatives</p>
+            </div>
+            
+            <div class="progress-grid">
+                <div class="progress-item reveal">
+                    <div class="progress-header">
+                        <h4>Artificial Intelligence</h4>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="75%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-item reveal">
+                    <div class="progress-header">
+                        <h4>Cybersecurity</h4>
+                        <span>60%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="60%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-item reveal">
+                    <div class="progress-header">
+                        <h4>Internet of Things</h4>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="85%"></div>
+                    </div>
+                </div>
+                
+                <div class="progress-item reveal">
+                    <div class="progress-header">
+                        <h4>Data Science</h4>
+                        <span>70%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="70%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{{> footer}}
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/projects-page.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

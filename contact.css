@@ -1,0 +1,88 @@
+/* ================================================
+   BTRC - Contact page styles (loaded only on contact.html)
+   Uses the site's own CSS variables, so a future
+   colour change in style.css flows through here.
+   ================================================ */
+.cx-quick { padding: var(--spacing-xl) 0 0; }
+.cx-quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-md); }
+.cx-card {
+  display: flex; flex-direction: column; gap: .35rem; padding: var(--spacing-md);
+  background: #fff; border: 1px solid var(--neutral-dark); border-radius: var(--radius-xl);
+  color: var(--text-dark); text-decoration: none; box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+.cx-card:hover, .cx-card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+.cx-icon {
+  width: 48px; height: 48px; border-radius: var(--radius-full); margin-bottom: .5rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--neutral); color: var(--primary);
+}
+.cx-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cx-card h3 { font-family: var(--font-heading); font-size: 1.05rem; }
+.cx-card p { color: var(--text-medium); font-size: .95rem; overflow-wrap: anywhere; }
+
+.cx-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--spacing-xl); align-items: start; }
+.cx-form-card {
+  background: #fff; border-radius: var(--radius-xl); padding: var(--spacing-xl);
+  box-shadow: var(--shadow-lg); border: 1px solid var(--neutral-dark);
+}
+.cx-form-card h2 { font-family: var(--font-heading); font-size: 1.6rem; color: var(--text-dark); }
+.cx-lead { color: var(--text-medium); margin: .5rem 0 var(--spacing-lg); }
+.cx-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); }
+.cx-field { display: flex; flex-direction: column; margin-bottom: var(--spacing-md); }
+.cx-field label { font-weight: 600; font-size: .9rem; color: var(--text-dark); margin-bottom: .4rem; }
+.cx-field label span { color: var(--error); }
+.cx-field input, .cx-field select, .cx-field textarea {
+  width: 100%; font: inherit; color: var(--text-dark); background: #fff;
+  border: 2px solid var(--neutral-dark); border-radius: var(--radius-lg); padding: .8rem 1rem;
+  transition: border-color var(--transition-fast);
+}
+.cx-field textarea { min-height: 150px; resize: vertical; }
+.cx-field input:focus, .cx-field select:focus, .cx-field textarea:focus { outline: 2px solid var(--primary); outline-offset: 2px; border-color: var(--primary); }
+.cx-field [aria-invalid="true"] { border-color: var(--error); }
+.cx-err { color: var(--error); font-size: .85rem; min-height: 1.1rem; margin-top: .3rem; }
+.cx-count { align-self: flex-end; font-size: .8rem; color: var(--text-light); margin-top: .3rem; }
+.cx-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cx-submit { width: 100%; justify-content: center; gap: .6rem; font-size: 1rem; }
+.cx-submit[disabled] { opacity: .75; cursor: progress; }
+.cx-spin { display: none; width: 18px; height: 18px; border: 3px solid rgba(255,255,255,.5); border-top-color: #fff; border-radius: 50%; animation: cxspin .8s linear infinite; }
+.cx-submit.is-loading .cx-spin { display: inline-block; }
+@keyframes cxspin { to { transform: rotate(360deg); } }
+.cx-note { font-size: .85rem; color: var(--text-light); margin-top: var(--spacing-sm); }
+.cx-status { margin-top: var(--spacing-sm); font-size: .95rem; }
+.cx-status.is-error { color: var(--text-dark); background: #fef2f2; border: 1px solid var(--error); border-radius: var(--radius-lg); padding: var(--spacing-sm) var(--spacing-md); }
+.cx-status .btn { margin-top: .75rem; }
+.cx-success { text-align: center; padding: var(--spacing-xl) var(--spacing-md); }
+.cx-success[hidden] { display: none; }
+.cx-check { width: 72px; height: 72px; border-radius: 50%; background: var(--success); color: #fff; display: inline-flex; align-items: center; justify-content: center; margin-bottom: var(--spacing-md); }
+.cx-check svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cx-success h3 { font-family: var(--font-heading); margin-bottom: .5rem; }
+.cx-success p { color: var(--text-medium); margin-bottom: var(--spacing-md); }
+
+.cx-side { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.cx-panel { background: var(--neutral); border-radius: var(--radius-xl); padding: var(--spacing-lg); }
+.cx-panel h3 { display: flex; align-items: center; gap: .6rem; font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: .75rem; }
+.cx-panel h3 .cx-icon { width: 40px; height: 40px; margin: 0; background: #fff; }
+.cx-panel p { color: var(--text-medium); }
+.cx-panel .btn { margin-top: var(--spacing-sm); }
+.cx-panel .footer-social { margin-top: .25rem; }
+
+.cx-map-card { border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--neutral-dark); background: #fff; }
+.cx-map-card iframe { display: block; width: 100%; height: 420px; border: 0; }
+.cx-map-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-sm); padding: var(--spacing-md) var(--spacing-lg); }
+.cx-map-bar strong { font-family: var(--font-heading); display: block; }
+.cx-map-bar span { color: var(--text-medium); font-size: .95rem; }
+
+@media (max-width: 992px) {
+  .cx-quick-grid { grid-template-columns: repeat(2, 1fr); }
+  .cx-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 576px) {
+  .cx-quick-grid, .cx-row { grid-template-columns: 1fr; }
+  .cx-form-card { padding: var(--spacing-lg) var(--spacing-md); }
+  .cx-map-card iframe { height: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-card, .cx-spin { transition: none; animation: none; }
+  .cx-card:hover { transform: none; }
+}

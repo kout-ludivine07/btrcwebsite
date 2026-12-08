@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+{{> head title="Programs | Bamenda Technological Research Center" description="Explore BTRC's programs - Research internships, student programs, workshops, and innovation labs."}}
+<body>
+{{> header}}
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Programs & Training</h1>
+            <p>Join our programs to develop your skills and contribute to innovative research</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span class="current">Programs</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs-detail section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Our Programs</h2>
+                <p>Comprehensive training and research opportunities for aspiring technologists</p>
+            </div>
+            
+            <div class="programs-detail-grid" id="programs-grid">
+                <!-- Programs rendered dynamically from admin data -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <div class="stat-number" data-target="1200">0</div>
+                    <div class="stat-label">Students Trained</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="stat-number" data-target="350">0</div>
+                    <div class="stat-label">Interns Placed</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="stat-number" data-target="85">0</div>
+                    <div class="stat-label">Workshops Held</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="stat-number" data-target="45">0</div>
+                    <div class="stat-label">Startups Supported</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{{> footer}}
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/programs-page.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
