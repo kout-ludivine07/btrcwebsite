@@ -2,7 +2,7 @@
    BTRC - Programs Page Rendering
    Renders program cards from the BTRCStore.
    "Apply Now" navigates to the provided application
-   page link, or falls back to the contact page.
+   page link, or falls back to the contact page.(-_- )
    ================================================ */
 
 document.addEventListener('DOMContentLoaded', async function() {

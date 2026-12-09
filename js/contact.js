@@ -1,7 +1,7 @@
 /* ================================================
-   BTRC - Contact form (js/contact.js)
+   BTRC - Contact form 
    Sends to /api/contact; if the server cannot send, offers a
-   one-tap email fallback instead of silently failing.
+   one-tap email fallback button. (=_=)
    ================================================ */
 (function () {
   var form = document.getElementById('contactForm');
@@ -44,7 +44,6 @@
     counter.textContent = msg.value.length + ' / ' + msg.maxLength;
   });
 
-  // Pre-select a topic from the link, e.g. contact.html?type=internship
   var wanted = new URLSearchParams(location.search).get('type');
   if (wanted) {
     Array.prototype.forEach.call(form.elements.type.options, function (o) {
