@@ -1,7 +1,5 @@
 /* ================================================
-   BTRC - Contact page styles (loaded only on contact.html)
-   Uses the site's own CSS variables, so a future
-   colour change in style.css flows through here.
+   BTRC - Contact page styles 
    ================================================ */
 .cx-quick { padding: var(--spacing-xl) 0 0; }
 .cx-quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-md); }
@@ -86,3 +84,5 @@
   .cx-card, .cx-spin { transition: none; animation: none; }
   .cx-card:hover { transform: none; }
 }
+.cx-panel.contact-social .footer-social a {background: #fff;}
+.cx-panel.contact-social .footer-social a:hover { background: var(--accent); border-color: var(--accent);}

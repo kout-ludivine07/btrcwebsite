@@ -5,23 +5,32 @@
 
 /* CSS Variables - Design System */
 :root {
-    /* Colors - Vivid Indigo Palette */
-    --primary: #4F46E5;
-    --primary-dark: #3730A3;
-    --primary-light: #6366F1;
+    /* Colors - BTRC brand: green main, yellow accent, blue secondary, black and white neutrals */
+    --primary: #14633B;
+    --primary-dark: #0D4A2B;
+    --primary-light: #1C8250;
     --secondary: #ffffff;
-    --neutral: #EEF2FF;
-    --neutral-dark: #E0E7FF;
+    --neutral: #F3F8F5;
+    --neutral-dark: #DDE8E1;
     --neutral-medium: #94a3b8;
-    --accent: #6366F1;
-    --accent-light: #818CF8;
-    --accent-dark: #4338CA;
-    --text-dark: #1e293b;
-    --text-medium: #475569;
-    --text-light: #64748b;
+    --accent: #1B7F4D;
+    --accent-light: #1C8250;
+    --accent-dark: #135F3A;
+    --text-dark: #111111;
+    --text-medium: #404040;
+    --text-light: #595959;
     --success: #10b981;
     --error: #ef4444;
     --warning: #f59e0b;
+
+    /* Brand extras: yellow = the one main action, blue = tags, links and focus */
+    --white: #ffffff;
+    --black: #111111;
+    --brand-yellow: #F5B800;
+    --brand-yellow-dark: #DDA300;
+    --brand-blue: #3BA3E6;
+    --brand-blue-dark: #1B6CA8;
+    
     
     /* Typography */
     --font-heading: 'Montserrat', sans-serif;
@@ -48,7 +57,7 @@
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-    --shadow-accent: 0 4px 14px 0 rgba(79, 70, 229, 0.35);
+    --shadow-accent: 0 4px 14px 0 rgba(20, 99, 59, 0.35);
     
     /* Transitions */
     --transition-fast: 0.15s ease;
@@ -296,8 +305,8 @@ ul {
     right: 0;
     bottom: 0;
     background: 
-        radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+        radial-gradient(circle at 20% 80%, rgba(28, 130, 80, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(28, 130, 80, 0.1) 0%, transparent 50%);
     pointer-events: none;
 }
 
@@ -337,7 +346,7 @@ text-transform: uppercase;
     color: var(--accent);
     margin-bottom: var(--spacing-md);
     padding: var(--spacing-md) var(--spacing-md);
-    background: rgba(99, 102, 241, 0.15);
+    background: rgba(28, 130, 80, 0.15);
     border-radius: var(--radius-full);
 }
 
@@ -437,7 +446,7 @@ text-transform: uppercase;
     position: absolute;
     width: 200px;
     height: 200px;
-    border: 2px solid rgba(129, 140, 248, 0.35);
+    border: 2px solid rgba(59, 163, 230, 0.35);
     border-radius: var(--radius-full);
     animation: pulse 3s ease-in-out infinite;
 }
@@ -447,7 +456,7 @@ text-transform: uppercase;
     position: absolute;
     width: 300px;
     height: 300px;
-    border: 2px solid rgba(129, 140, 248, 0.25);
+    border: 2px solid rgba(59, 163, 230, 0.25);
     border-radius: var(--radius-full);
     animation: pulse 3s ease-in-out infinite 1s;
 }
@@ -625,8 +634,8 @@ text-transform: uppercase;
     right: 0;
     bottom: 0;
 background: 
-        radial-gradient(circle at 10% 90%, rgba(129, 140, 248, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 90% 10%, rgba(129, 140, 248, 0.1) 0%, transparent 40%);
+        radial-gradient(circle at 10% 90%, rgba(59, 163, 230, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(59, 163, 230, 0.1) 0%, transparent 40%);
     pointer-events: none;
 }
 
@@ -1119,8 +1128,8 @@ background:
     right: 0;
     bottom: 0;
 background: 
-        radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+        radial-gradient(circle at 20% 80%, rgba(28, 130, 80, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(28, 130, 80, 0.1) 0%, transparent 50%);
     pointer-events: none;
 }
 
@@ -1552,8 +1561,8 @@ background:
     right: 0;
     bottom: 0;
 background: 
-        radial-gradient(circle at 10% 90%, rgba(129, 140, 248, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 90% 10%, rgba(129, 140, 248, 0.1) 0%, transparent 40%);
+        radial-gradient(circle at 10% 90%, rgba(59, 163, 230, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 90% 10%, rgba(59, 163, 230, 0.1) 0%, transparent 40%);
     pointer-events: none;
 }
 
@@ -1989,7 +1998,7 @@ background:
 
 .footer-social a.social-placeholder:hover,
 .contact-social .footer-social a.social-placeholder:hover {
-    background: rgba(129, 140, 248, 0.25);
+    background: rgba(59, 163, 230, 0.25);
     transform: none;
 }
 
@@ -2257,4 +2266,44 @@ background:
 .reveal-right.active {
     opacity: 1;
     transform: translateX(0);
+}
+
+/* ===== BTRC brand additions ===== */
+/* Main call to action: yellow with dark text (readable on the green hero) */
+.hero .btn-primary,
+.btn-yellow {
+    background: var(--brand-yellow);
+    border-color: var(--brand-yellow);
+    color: var(--black);
+}
+.hero .btn-primary:hover,
+.btn-yellow:hover {
+    background: var(--brand-yellow-dark);
+    border-color: var(--brand-yellow-dark);
+    color: var(--black);
+    box-shadow: 0 4px 14px 0 rgba(245, 184, 0, 0.4);
+}
+
+/* Tags and badges on images: blue with white text */
+.news-category,
+.post-category,
+.project-tag,
+.program-detail-badge {
+    background: var(--brand-blue-dark);
+    color: var(--white);
+}
+
+/* Yellow underline bars under headings */
+.section-header h2::after,
+.featured-projects .section-header h2::after,
+.dashboard .section-header h2::after,
+.footer-column h4::after {
+    background: var(--brand-yellow);
+}
+
+/* Visible keyboard focus in brand blue */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--brand-blue);
+    outline-offset: 2px;
 }
