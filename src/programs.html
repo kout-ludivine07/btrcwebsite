@@ -26,33 +26,48 @@
                 <h2>Our Programs</h2>
                 <p>Comprehensive training and research opportunities for aspiring technologists</p>
             </div>
-            
-            <div class="programs-detail-grid" id="programs-grid">
-                <!-- Programs rendered dynamically from admin data -->
+            <div class="px-tools" id="programs-tools" role="search" hidden>
+                <label class="px-sr" for="programs-search">Search Programs</label>
+                <input type="search" id="programs-search" class="px-search" placeholder="Search programs" autocomplete="off">
+                <div class="px-chips" id="programs-chips"></div>
+            </div>
+            <div class="px-featured-wrap" id="programs-featured-wrap" hidden>
+                <h3 class="px-subhead">Featured</h3>
+                <div class="px-featured" id="programs-featured"></div>
+                <h3 class="px-subhead">All Prorams</h3>
+            </div>
+            <p class="px-status" id="programs-status" aria-live="polite">
+            <div class="programs-detail-grid" id="programs-grid"></div>
+            <button type="button" class="btn btn-outline px-more" id="programs-more" hidden></button>
             </div>
         </div>
     </section>
 
+    
+    <!-- How To Apply + Help -->
+    <section class="px-steps section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>How To Apply</h2>
+                <p>Three simple steps to get started</p>
+            </div>
+            <div class="px-steps-grid">
+                <div class="px-step reveal"><div class="px-num">1</div><h3>Choose a program</h3> 
+            </div>
+        </div>
+    </section>
     <!-- Stats Section -->
     <section class="stats">
         <div class="container">
             <div class="stats-grid">
-                <div class="stat-item reveal">
-                    <div class="stat-number" data-target="1200">0</div>
-                    <div class="stat-label">Students Trained</div>
-                </div>
-                <div class="stat-item reveal">
-                    <div class="stat-number" data-target="350">0</div>
-                    <div class="stat-label">Interns Placed</div>
-                </div>
-                <div class="stat-item reveal">
-                    <div class="stat-number" data-target="85">0</div>
-                    <div class="stat-label">Workshops Held</div>
-                </div>
-                <div class="stat-item reveal">
-                    <div class="stat-number" data-target="45">0</div>
-                    <div class="stat-label">Startups Supported</div>
-                </div>
+                <div class="stat-item reveal"><div class="stat-number" id="stat-programs" data-target="0">0</div>
+                <div class="stat-label">Programs Offered</div></div>
+                <div class="stat-item reveal"><div class="stat-number" id="stat-participants" data-target="0">0</div>
+                <div class="stat-label">Participants</div></div>
+                <div class="stat-item reveal"><div class="stat-number" id="stat-sessions" data-target="0">0</div>
+                <div class="stat-label">Sessions Held</div></div>
+                <div class="stat-item reveal"><div class="stat-number" id="stat-projects" data-target="0">0</div>
+                <div class="stat-label">Research Projects</div></div>
             </div>
         </div>
     </section>
