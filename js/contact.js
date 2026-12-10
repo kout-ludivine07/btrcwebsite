@@ -51,6 +51,11 @@
     });
   }
 
+  var prog = new URLSearchParams(location.search).get('program');
+  if (prog && !form.elements.subjects.value){
+    form.elements.subject.value = ('Application: ' + prog).slice(0, 120);
+  }
+
   function setLoading(on) {
     btn.disabled = on;
     btn.classList.toggle('is-loading', on);
@@ -97,7 +102,7 @@
     });
     if (firstBad) { firstBad.focus(); return; }
 
-    if (form.elements.website.value) { showSuccess(); return; } // spam trap filled: pretend success
+    if (form.elements.website.value) { showSuccess(); return; }
 
     var typeSelect = form.elements.type;
     var label = typeSelect.options[typeSelect.selectedIndex].text;

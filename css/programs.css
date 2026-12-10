@@ -1,0 +1,72 @@
+/* ================================================
+   BTRC - Programs page extras (loaded only on programs.html)
+   Uses the site's CSS variables.
+   ================================================ */
+.px-steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-lg); margin-top: var(--spacing-xl); }
+.px-step {
+  background: #fff; border: 1px solid var(--neutral-dark); border-radius: var(--radius-xl);
+  padding: var(--spacing-lg); box-shadow: var(--shadow-sm);
+}
+.px-num {
+  width: 44px; height: 44px; border-radius: var(--radius-full); margin-bottom: var(--spacing-sm);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--primary); color: #fff; font-family: var(--font-heading); font-weight: 700;
+}
+.px-step h3 { font-family: var(--font-heading); font-size: 1.1rem; color: var(--text-dark); margin-bottom: .4rem; }
+.px-step p { color: var(--text-medium); }
+.px-cta {
+  margin-top: var(--spacing-xl); padding: var(--spacing-xl); text-align: center; color: #fff;
+  border-radius: var(--radius-xl); background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+}
+.px-cta h3 { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: .5rem; color: #fff; }
+.px-cta p { margin-bottom: var(--spacing-md); color: #fff; opacity: .9; }
+@media (max-width: 768px) { .px-steps-grid { grid-template-columns: 1fr; } }
+
+/* ---- Search, filter chips, featured row, show more ---- */
+.px-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.px-tools { display: flex; flex-direction: column; gap: var(--spacing-sm); margin-bottom: var(--spacing-lg); }
+.px-tools[hidden], .px-featured-wrap[hidden], .px-more[hidden] { display: none; }
+.px-search {
+  width: 100%; font: inherit; color: var(--text-dark); background: #fff;
+  border: 2px solid var(--neutral-dark); border-radius: var(--radius-full); padding: .8rem 1.25rem;
+}
+.px-search:focus { outline: 2px solid var(--primary); outline-offset: 2px; border-color: var(--primary); }
+.px-chips { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .25rem; }
+.px-chip {
+  flex: none; font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer;
+  padding: .5rem 1.1rem; border-radius: var(--radius-full); color: var(--text-dark);
+  background: #fff; border: 2px solid var(--neutral-dark);
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+.px-chip:hover { border-color: var(--primary); }
+.px-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.px-subhead { font-family: var(--font-heading); font-size: 1.1rem; margin: var(--spacing-md) 0 var(--spacing-sm); color: var(--text-dark); }
+.px-featured { display: flex; gap: var(--spacing-md); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--spacing-sm); }
+.px-featured .program-detail-card { flex: 0 0 min(300px, 80%); scroll-snap-align: start; }
+.px-status { color: var(--text-medium); font-size: .9rem; margin: 0 0 var(--spacing-sm); min-height: 1.2rem; }
+.px-more { display: block; margin: var(--spacing-lg) auto 0; }
+.px-tag {
+  display: inline-block; font-size: .75rem; font-weight: 600; padding: .2rem .7rem; margin-bottom: .5rem;
+  border-radius: var(--radius-full); background: var(--neutral); color: var(--text-medium);
+}
+
+/* Search, filters, show more (appear only when there are many programs) */
+.px-controls { display: flex; flex-direction: column; gap: var(--spacing-sm); margin-bottom: var(--spacing-lg); }
+.px-search input {
+  width: 100%; padding: .8rem 1rem; font: inherit; color: var(--text-dark); background: #fff;
+  border: 2px solid var(--neutral-dark); border-radius: var(--radius-lg);
+}
+.px-search input:focus { outline: 2px solid var(--primary); outline-offset: 2px; border-color: var(--primary); }
+.px-sr { position: absolute; left: -9999px; }
+.px-chips { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .25rem; }
+.px-chip {
+  flex: none; padding: .4rem 1rem; font: inherit; font-size: .9rem; cursor: pointer;
+  border: 2px solid var(--neutral-dark); border-radius: var(--radius-full); background: #fff; color: var(--text-dark);
+}
+.px-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.px-count { color: var(--text-medium); font-size: .9rem; }
+.px-more-wrap { text-align: center; margin-top: var(--spacing-lg); }
+.px-badge {
+  display: inline-block; margin-bottom: .4rem; padding: .15rem .6rem; font-size: .75rem; font-weight: 600;
+  border-radius: var(--radius-full); background: var(--neutral); color: var(--primary);
+}
