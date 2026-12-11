@@ -1,95 +1,70 @@
 /* ================================================
-   BTRC - Projects Page Rendering
-   Renders project cards from the BTRCStore (API or
-   bundled fallback data) and enables category filtering.
+   BTRC - Projects Page
+   Renders project cards from the BTRCStore. All text and links
+   are escaped before use. Category buttons come from the data;
+   with more than 8 projects it also adds search and "Show more"
+   (see js/list-tools.js).
    ================================================ */
-
-document.addEventListener('DOMContentLoaded', async function() {
-    const grid = document.getElementById('projects-grid');
-    const filterButtonsContainer = document.getElementById('filter-buttons');
+document.addEventListener('DOMContentLoaded', async function () {
+    var grid = document.getElementById('projects-grid');
     if (!grid) return;
+    var esc = BTRCStore.esc;
 
-    // Load projects
-    const projects = await BTRCStore.getCollection('projects');
-    let currentFilter = 'all';
+    var projects = await BTRCStore.getCollection('projects');
+    if (projects.length === 0) {
+        grid.innerHTML = '<p class="empty-state">No projects available yet. Check back soon.</p>';
+        return;
+    }
 
-    function renderProjects() {
-        const filtered = currentFilter === 'all'
-            ? projects
-            : projects.filter(p => (p.category || '') === currentFilter);
+    function catOf(p) { return String(p.category || '').trim(); }
 
-        if (filtered.length === 0) {
-            grid.innerHTML = '<p class="empty-state">No projects found in this category.</p>';
-            return;
+    function buildCard(p) {
+        var name = p.name || 'Project';
+        var catLabel = p.categoryLabel || p.category || 'Project';
+        var img = p.image
+            ? '<img src="' + esc(BTRCStore.safeUrl(p.image, '')) + '" alt="' + esc(name) + '" loading="lazy">'
+            : '<span>' + esc(name) + '</span>';
+
+        // No details link means no button (instead of a disabled "No Details" button)
+        var link = BTRCStore.safeUrl(p.detailsLink, '');
+        var detailsBtn = '';
+        if (link) {
+            var external = /^https?:/i.test(link);
+            detailsBtn = '<a href="' + esc(link) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') +
+                         ' class="btn btn-outline">View Details</a>';
         }
 
-        grid.innerHTML = filtered.map(p => {
-            const catLabel = p.categoryLabel || p.category || 'Project';
-            const img = p.image
-                ? '<img src="' + p.image + '" alt="' + (p.name || 'Project') + '" loading="lazy">'
-                : '<span>' + (p.name || 'Project') + '</span>';
-
-            // Details button: navigate to details link if provided, otherwise disabled
-            let detailsBtn;
-            if (p.detailsLink) {
-                detailsBtn = '<a href="' + p.detailsLink + '" target="_blank" rel="noopener" class="btn btn-outline">View Details</a>';
-            } else {
-                detailsBtn = '<button class="btn btn-outline" disabled>No Details</button>';
-            }
-
-            return `
-                <div class="project-card" data-category="${p.category || ''}">
-                    <div class="project-image">
-                        ${img}
-                        <span class="project-tag">${catLabel}</span>
-                    </div>
-                    <div class="project-info">
-                        <h3>${p.name || ''}</h3>
-                        <p>${p.description || ''}</p>
-                        ${detailsBtn}
-                    </div>
-                </div>
-            `;
-        }).join('');
+        return '<div class="project-card" data-category="' + esc(catOf(p)) + '">' +
+            '<div class="project-image">' + img + '<span class="project-tag">' + esc(catLabel) + '</span></div>' +
+            '<div class="project-info"><h3>' + esc(name) + '</h3><p>' + esc(p.description || '') + '</p>' + detailsBtn + '</div>' +
+            '</div>';
     }
 
-    // Build filter buttons dynamically from unique categories
-    function buildFilters() {
-        if (!filterButtonsContainer) return;
-        const cats = {};
-        projects.forEach(p => {
-            const c = p.category;
-            const label = p.categoryLabel || c;
-            if (c && !cats[c]) cats[c] = label;
-        });
-
-        let html = '<button class="filter-btn active" data-filter="all">All</button>';
-        Object.keys(cats).forEach(c => {
-            html += `<button class="filter-btn" data-filter="${c}">${cats[c]}</button>`;
-        });
-        filterButtonsContainer.innerHTML = html;
-
-        filterButtonsContainer.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                filterButtonsContainer.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                currentFilter = this.dataset.filter;
-                renderProjects();
+    BTRCList.mount({
+        grid: grid,
+        items: projects,
+        buildCard: buildCard,
+        categoryOf: catOf,
+        categoryLabel: function (p) { return p.categoryLabel || p.category; },
+        searchText: function (p) { return (p.name || '') + ' ' + (p.description || '') + ' ' + (p.categoryLabel || p.category || ''); },
+        chipsContainer: document.getElementById('filter-buttons'),
+        chipClass: 'filter-btn',
+        activeClass: 'active',
+        chipsAlways: true,
+        noun: { one: 'project', many: 'projects' },
+        searchLabel: 'Search projects',
+        emptyMessage: 'No projects match. Try another word or category.',
+        afterRender: function (g, animate) {
+            if (!animate) return;
+            g.querySelectorAll('.project-card').forEach(function (card, i) {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(function () {
+                    card.style.transition = 'all 0.4s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, i * 50);
             });
-        });
-    }
-
-    buildFilters();
-    renderProjects();
-
-    // Add reveal animation to cards
-    grid.querySelectorAll('.project-card').forEach((card, i) => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(20px)';
-        setTimeout(() => {
-            card.style.transition = 'all 0.4s ease';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-        }, i * 50);
+        }
     });
 });

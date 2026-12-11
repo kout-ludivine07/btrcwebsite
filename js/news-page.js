@@ -1,60 +1,75 @@
 /* ================================================
-   BTRC - News Page Rendering
-   Renders news post cards from the BTRCStore.
-   "Read More" navigates to the provided link, or is
-   disabled if no link is set.
+   BTRC - News Page
+   Renders news cards, newest first. The newest story is shown as a
+   large "Latest" card. All text and links are escaped before use.
+   With more than 8 stories it adds search, category chips and
+   "Show more" (see js/list-tools.js). "Read More" only appears
+   when the story has a link.
    ================================================ */
-
-document.addEventListener('DOMContentLoaded', async function() {
-    const grid = document.getElementById('news-grid');
+document.addEventListener('DOMContentLoaded', async function () {
+    var grid = document.getElementById('news-grid');
     if (!grid) return;
+    var esc = BTRCStore.esc;
 
-    const news = await BTRCStore.getCollection('news');
-
+    var news = await BTRCStore.getCollection('news');
     if (news.length === 0) {
         grid.innerHTML = '<p class="empty-state">No news available yet. Check back soon.</p>';
         return;
     }
 
-    // Sort by date descending (newest first)
-    news.sort((a, b) => new Date(b.date) - new Date(a.date));
+    // Newest first; stories with a missing or invalid date go last
+    function when(n) { var t = Date.parse(n.date); return isNaN(t) ? -Infinity : t; }
+    news = news.slice().sort(function (a, b) {
+        var x = when(a), y = when(b);
+        return x === y ? 0 : (y > x ? 1 : -1);
+    });
 
-    grid.innerHTML = news.map(n => {
-        const img = n.image
-            ? '<img src="' + n.image + '" alt="' + (n.title || 'News') + '" loading="lazy">'
-            : '<span>' + (n.title || 'News') + '</span>';
+    function catOf(n) { return String(n.category || '').trim(); }
 
-        const readBtn = n.link
-            ? '<a href="' + n.link + '" target="_blank" rel="noopener" class="btn btn-outline">Read More</a>'
-            : '<button class="btn btn-outline" disabled>Read More</button>';
+    function buildCard(n, ctx) {
+        var title = n.title || 'News';
+        var img = n.image
+            ? '<img src="' + esc(BTRCStore.safeUrl(n.image, '')) + '" alt="' + esc(title) + '" loading="lazy">'
+            : '<span>' + esc(title) + '</span>';
 
-        return `
-            <div class="post-card reveal">
-                <div class="post-image">
-                    ${img}
-                    ${n.category ? '<span class="post-category">' + n.category + '</span>' : ''}
-                </div>
-                <div class="post-content">
-                    <div class="post-meta">
-                        <span>
-                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                            ${BTRCStore.formatDate(n.date)}
-                        </span>
-                        ${n.author ? '<span><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + n.author + '</span>' : ''}
-                    </div>
-                    <h3>${n.title || ''}</h3>
-                    <p>${n.summary || ''}</p>
-                    ${readBtn}
-                </div>
-            </div>
-        `;
-    }).join('');
+        var link = BTRCStore.safeUrl(n.link, '');
+        var readBtn = '';
+        if (link) {
+            var external = /^https?:/i.test(link);
+            readBtn = '<a href="' + esc(link) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') +
+                      ' class="btn btn-outline">Read More</a>';
+        }
 
-    // Trigger reveal animation
-    const revealEls = grid.querySelectorAll('.reveal');
-    revealEls.forEach((el, i) => {
-        setTimeout(() => {
-            el.classList.add('active');
-        }, i * 100);
+        var latest = !ctx.filtering && ctx.index === 0 && ctx.total >= 3;
+        var author = n.author
+            ? '<span><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + esc(n.author) + '</span>'
+            : '';
+
+        return '<div class="post-card reveal' + (latest ? ' post-card-featured' : '') + '">' +
+            '<div class="post-image">' + img + (catOf(n) ? '<span class="post-category">' + esc(catOf(n)) + '</span>' : '') + '</div>' +
+            '<div class="post-content">' +
+            '<div class="post-meta"><span>' +
+            '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' +
+            esc(BTRCStore.formatDate(n.date)) + '</span>' + author + '</div>' +
+            (latest ? '<span class="px-badge">Latest</span>' : '') +
+            '<h3>' + esc(title) + '</h3><p>' + esc(n.summary || '') + '</p>' + readBtn +
+            '</div></div>';
+    }
+
+    BTRCList.mount({
+        grid: grid,
+        items: news,
+        buildCard: buildCard,
+        categoryOf: catOf,
+        searchText: function (n) { return (n.title || '') + ' ' + (n.summary || '') + ' ' + catOf(n) + ' ' + (n.author || ''); },
+        noun: { one: 'story', many: 'stories' },
+        searchLabel: 'Search news',
+        emptyMessage: 'No stories match. Try another word or category.',
+        afterRender: function (g, animate) {
+            g.querySelectorAll('.reveal').forEach(function (el, i) {
+                if (animate) setTimeout(function () { el.classList.add('active'); }, i * 100);
+                else el.classList.add('active');
+            });
+        }
     });
 });

@@ -1,10 +1,13 @@
 /* ================================================
    BTRC - Shared Data Fetching & Rendering Helpers
-   Attempts to load from the BTRC API. 
+   Attempts to load from the BTRC API. If the API is
+   unavailable (static hosting), falls back to
+   bundled data in js/data.js.
    ================================================ */
 window.BTRCStore = (function() {
   const API_BASE = '/api';
 
+  // Detect if running under the Node server (api available)
   async function apiAvailable() {
     try {
       const res = await fetch(API_BASE + '/health', { method: 'GET' });
@@ -21,6 +24,8 @@ window.BTRCStore = (function() {
         if (res.ok) return await res.json();
       } catch (e) { /* fallback */ }
     }
+    // Fallback: prefer admin-edited data from localStorage (same key admin panel uses),
+    // otherwise use bundled data in js/data.js.
     try {
       const stored = localStorage.getItem('btrc_admin_data');
       if (stored) {
@@ -29,7 +34,7 @@ window.BTRCStore = (function() {
           return parsed[name];
         }
       }
-    } catch (e) { }
+    } catch (e) { /* ignore corrupt storage */ }
     const data = window.BTRC_DATA || {};
     return data[name] || [];
   }
@@ -41,12 +46,14 @@ window.BTRCStore = (function() {
     return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   }
 
+  // Escapes text before it is put into HTML (stops injected scripts)
   function esc(value) {
     return String(value == null ? '' : value)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  // Allows only http(s), mailto, tel and relative links. Anything else (javascript:, data:) becomes the fallback.
   function safeUrl(url, fallback) {
     var u = String(url == null ? '' : url).trim();
     if (!u) return fallback;

@@ -22,7 +22,7 @@
             return total + (isNaN(n) || n < 0 ? 0 : n);
         }, 0);
     }
-
+    
     function setStat(id, value) {
         var el = document.getElementById(id);
         if (!el) return;
@@ -42,13 +42,17 @@
         });
         return (any && out.length > 1) ? out : [];
     }
+    function plain(text) {
+        return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
 
     function filterPrograms(list, state) {
-        var q = state.query.trim().toLowerCase();
+        var words = plain(state.query).split(/\s+/).filter(Boolean);
         return list.filter(function (p) {
             if (state.category !== 'All' && (categoryOf(p) || 'Other') !== state.category) return false;
-            if (!q) return true;
-            return ((p.name || '') + ' ' + (p.description || '') + ' ' + categoryOf(p)).toLowerCase().indexOf(q) > -1;
+            if (!words.length) return true;
+            var text = plain((p.name || '') + ' ' + (p.description || '') + ' ' + categoryOf(p));
+            return words.every(function (w) {return text.indexOf(w) > -1;});
         });
     }
 
